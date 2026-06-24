@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>硃砂竹升觀音</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #efe4da;
+            --text: #472b22;
+            --muted: #6f4335;
+            --frame-dark: #3b231b;
+            --radius: 28px;
+            --max-width: 980px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--bg);
+            color: var(--text);
+            font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+            line-height: 1.9;
+            letter-spacing: 0.01em;
+        }
+
+        .page {
+            width: min(100%, calc(var(--max-width) + 48px));
+            margin: 0 auto;
+            padding: 32px 24px 56px;
+        }
+
+        .hero {
+            display: grid;
+            gap: 28px;
+            justify-items: center;
+            text-align: center;
+        }
+
+        .painting-frame {
+            display: inline-block;
+            padding: 28px;
+            background-color: #fffcf8;
+            border: 15px solid var(--frame-dark);
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow:
+                inset 0 0 0 1px rgba(255, 255, 255, 0.45),
+                inset 0 8px 16px rgba(0, 0, 0, 0.08),
+                0 32px 60px rgba(30, 20, 18, 0.22);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .painting-frame:hover {
+            transform: translateY(-8px);
+            box-shadow:
+                inset 0 0 0 1px rgba(255, 255, 255, 0.45),
+                inset 0 8px 20px rgba(0, 0, 0, 0.11),
+                0 40px 72px rgba(30, 20, 18, 0.28);
+        }
+
+        .hero img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 2px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .hero-title {
+            margin: 0;
+            font-family: "PMingLiU", "MingLiU", "Songti SC", serif;
+            font-size: clamp(2.4rem, 5vw, 3.6rem);
+            letter-spacing: 0.18em;
+            font-weight: 700;
+            color: #5a271f;
+        }
+
+        .hero-subtitle {
+            margin: 0;
+            font-size: 1.05rem;
+            color: #7c553b;
+        }
+
+        .info-panel {
+            margin-top: 38px;
+            padding: 28px 32px;
+            border-radius: var(--radius);
+            background: rgba(240, 233, 227, 0.96);
+            box-shadow: 0 18px 36px rgba(30, 20, 18, 0.1);
+        }
+
+        .info-panel h2,
+        .analysis h2,
+        .summary h2 {
+            margin: 0 0 18px;
+            font-size: clamp(1.55rem, 2.7vw, 1.9rem);
+            letter-spacing: 0.08em;
+            color: #5a2d22;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            color: #3d3027;
+        }
+
+        .info-table td {
+            padding: 14px 0;
+            vertical-align: top;
+            border: none;
+        }
+
+        .info-table td:first-child {
+            width: 38%;
+            font-weight: 700;
+            color: #5b4d40;
+        }
+
+        .info-table td:last-child {
+            color: #4c3f35;
+        }
+
+        .analysis {
+            margin-top: 36px;
+            display: grid;
+            gap: 30px;
+        }
+
+        .analysis-block {
+            padding: 28px 28px 24px;
+            border-radius: var(--radius);
+            background: rgba(240, 233, 227, 0.96);
+            box-shadow: 0 18px 35px rgba(30, 20, 18, 0.08);
+        }
+
+        .analysis-block .tag {
+            display: inline-block;
+            margin-bottom: 18px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: #4d2015;
+            color: rgba(240, 233, 227, 0.96);
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+        }
+
+        .analysis-block p {
+            margin: 0 0 18px;
+            color: #3f3430;
+            text-align: justify;
+            text-indent: 1.5em;
+        }
+
+        .analysis-block p:last-child {
+            margin-bottom: 0;
+        }
+
+        .summary {
+            margin-top: 36px;
+            padding: 28px 32px;
+            border-radius: var(--radius);
+            background: rgba(242, 234, 228, 0.96);
+            border-left: 6px solid #9f5e4a;
+        }
+
+        blockquote {
+            margin: 0;
+            color: #3f3330;
+            font-size: 1.05rem;
+            line-height: 1.95;
+        }
+
+        blockquote p {
+            margin: 0;
+            text-indent: 1.5em;
+        }
+
+        @media (max-width: 720px) {
+            .page {
+                padding: 24px 18px 42px;
+            }
+
+            .hero img {
+                border-radius: 22px;
+            }
+
+            .info-panel,
+            .analysis-block,
+            .summary {
+                padding: 24px 20px;
+            }
+
+            .hero-title {
+                font-size: 2.4rem;
+            }
+
+            .info-table td {
+                display: block;
+                width: 100%;
+                padding: 10px 0;
+            }
+
+            .info-table td:first-child {
+                padding-bottom: 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <section class="hero">
+            <div class="painting-frame">
+                <img src="硃砂竹升觀音.png" alt="硃砂竹升觀音 繪畫作品展示圖">
+            </div>
+            <div>
+                <h1 class="hero-title">硃砂竹升觀音</h1>
+                <p class="hero-subtitle">作者：夏荊山 / 設色絹本</p>
+            </div>
+        </section>
+
+        <section class="info-panel" aria-labelledby="info-heading">
+            <h2 id="info-heading">作品資訊</h2>
+            <table class="info-table">
+                <tr>
+                    <td>作品名：</td>
+                    <td>硃砂竹升觀音</td>
+                </tr>
+                <tr>
+                    <td>物件類型：</td>
+                    <td>繪畫</td>
+                </tr>
+                <tr>
+                    <td>作者：</td>
+                    <td>夏荊山</td>
+                </tr>
+                <tr>
+                    <td>媒體形式：</td>
+                    <td>設色絹本</td>
+                </tr>
+                <tr>
+                    <td>尺寸(cm)：</td>
+                    <td>103×50cm</td>
+                </tr>
+                <tr>
+                    <td>創作年代：</td>
+                    <td>2004</td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="analysis" aria-labelledby="analysis-heading">
+            <h2 id="analysis-heading">深度解析</h2>
+
+            <article class="analysis-block" aria-labelledby="composition-label">
+                <span id="composition-label" class="tag">構圖</span>
+                <p>觀音身後那株大膽以「硃砂畫竹」、節節高升的紅竹，以及觀音胸前微露的紅衣，兩者在素雅的背景中形成了畫龍點睛之妙。</p>
+            </article>
+
+            <article class="analysis-block" aria-labelledby="brushwork-label">
+                <span id="brushwork-label" class="tag">筆法</span>
+                <p>以極細線條勾勒出五官與手足，再使用「白色敷底」，之後以赭石、硃標、硃砂等橘紅色調層層暈染，並在額頭、鼻樑、下巴等部位「洗白」拉出立體感。</p>
+            </article>
+
+            <article class="analysis-block" aria-labelledby="philosophy-label">
+                <span id="philosophy-label" class="tag">哲理與態度體現</span>
+                <p>竹子在傳統文化中象徵「高潔」與「虛心」，而「硃砂」在信仰中則具備辟邪、純淨的強大磁場。夏老師透過硃砂紅竹的向上伸展（升），創造了一個與大自然清淨交感的精神空間。</p>
+                <p>觀音在紅竹旁靜坐，神態怡然，這正呼應了「放下即是享受」的哲理——當人能放下世俗物欲的執著，內心便能如虛心之竹、清淨之砂，超脫世俗的苦痛，尋得心靈真正的安寧。</p>
+                <p>夏老師打破了傳統佛教造像有時顯得平面或生硬的限制，透過這些精細的暈染與洗白技巧，賦予了觀音白裡透紅、充滿生命溫度的柔美膚色。他認為藝術是將「真、善、美」理念具象化的載體。這種帶有立體感且極具美感的法相，能拉近神佛與大眾的距離（互為主體），用最溫潤的藝術語彙來撫慰人心，展現了他對世間眾生深刻的「入世關懷」。</p>
+                <p>這種看似簡練卻層次豐富的「兼工帶寫」手法，是夏老師將日常作息與書畫創作融為一體、「知行合一」的踏實修行結晶。在畫紙上大膽運用的每一條朱色線條，都必須做到氣韻生動且不失法度。在創作的當下，他以「不動如山」的定力與堅守，將一生的禪慧修養化作指尖的專注，提醒著自己與世人修心的重要。</p>
+                <p>夏老師深信人生的終極目標在於幫助眾生。他創作這幅《硃砂竹升觀音》，不是為了炫耀技法，而是將自己頓悟的佛教藝術精髓與赤誠的願力，毫無保留地奉獻出來。他期盼這幅散發著硃砂正能量、寓意著「吉祥、升騰、清淨」的畫作，能夠轉化為利益大眾的公共財，引導觀者在欣賞這份清雅之美時，也能打破內心的無明枷鎖，獲得精神上的解脫。</p>
+            </article>
+        </section>
+
+        <section class="summary" aria-labelledby="summary-heading">
+            <h2 id="summary-heading">簡言</h2>
+            <blockquote>
+                <p>在《硃砂竹升觀音》中，夏老師用幾抹硃砂、一尊白衣，為我們勾勒出了一幅最純粹的修行圖卷。那節節高升的紅竹，不僅是畫面中的景致，更是夏老師用他一生的堅定與慈悲，期盼著世人的心靈與智慧，也都能一同向上昇華的最美祝願。</p>
+            </blockquote>
+        </section>
+    </main>
+</body>
+</html>
+
+        </section>
+    </main>
+</body>
+</html>
